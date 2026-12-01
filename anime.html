@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="QuantumAnimeverse — discover anime, explore characters, and join thoughtful anime discussions and debates.">
+  <title>QuantumAnimeverse — Anime Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Supabase client. Cloud community features activate after you configure your project in script.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="QuantumAnimeverse home">
+      <span class="brand-mark">Q</span>
+      <span>Quantum<span class="brand-accent">Animeverse</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="discover">Discover</button>
+      <button class="nav-link" data-view="community">Community</button>
+      <button class="nav-link" data-view="watchlist">My list</button>
+    </nav>
+    <div class="top-actions">
+      <span id="connectionBadge" class="connection-badge"><span class="status-dot"></span> Demo mode</span>
+      <button id="accountButton" class="account-button">Sign in</button>
+      <button id="mobileMenuButton" class="mobile-menu-button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR ANIME. YOUR UNIVERSE.</p>
+        <h1>More than watching.<br><span>Start the conversation.</span></h1>
+        <p class="hero-description">Discover your next series, dive into character stories, and debate the moments that keep the community talking.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" data-jump-view="discover">Explore anime <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" data-jump-view="community">Join the discussion</button>
+        </div>
+        <div class="hero-footnote"><span class="pulse-dot"></span> A community built around good conversations</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-symbol">Q<span>✦</span></div>
+        <div class="hero-art-label label-top">EXPLORE / DISCUSS</div>
+        <div class="hero-art-label label-bottom">ANIME CULTURE, CONNECTED</div>
+      </div>
+    </section>
+
+    <section id="view-discover" class="view-section active-view">
+      <div class="section-heading discover-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT OBSESSION</p><h2>Explore anime</h2><p class="section-subtitle">Trending picks and stories worth discovering.</p></div>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="animeSearch" type="search" placeholder="Search anime titles..." autocomplete="off"><button id="animeSearchButton" aria-label="Search anime">Search</button></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="chip-row" id="genreChips" aria-label="Anime genre filters">
+          <button class="filter-chip selected" data-genre="">All</button>
+          <button class="filter-chip" data-genre="Action">Action</button>
+          <button class="filter-chip" data-genre="Adventure">Adventure</button>
+          <button class="filter-chip" data-genre="Drama">Drama</button>
+          <button class="filter-chip" data-genre="Fantasy">Fantasy</button>
+          <button class="filter-chip" data-genre="Mystery">Mystery</button>
+          <button class="filter-chip" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="filter-chip" data-genre="Sports">Sports</button>
+        </div>
+        <select id="animeSort" class="dark-select" aria-label="Sort anime">
+          <option value="TRENDING_DESC">Trending</option>
+          <option value="POPULARITY_DESC">Most popular</option>
+          <option value="SCORE_DESC">Highest rated</option>
+          <option value="START_DATE_DESC">Recently released</option>
+        </select>
+      </div>
+      <div id="animeGrid" class="anime-grid"><div class="loading-state">Loading anime from AniList…</div></div>
+      <div class="load-row"><button id="loadMoreAnime" class="button button-outline hidden">Load more anime</button></div>
+      <p id="animeStatus" class="inline-status" role="status"></p>
+    </section>
+
+    <section id="view-community" class="view-section">
+      <div class="section-heading community-heading">
+        <div><p class="eyebrow">THE CONVERSATION STARTS HERE</p><h2>Anime community</h2><p class="section-subtitle">Share a theory, make your case, and hear what other fans think.</p></div>
+        <div class="community-stat"><span class="stat-icon">✦</span><span><strong id="communityCount">0</strong><small>community posts</small></span></div>
+      </div>
+      <div class="community-layout">
+        <div class="community-main">
+          <form id="postForm" class="composer-card">
+            <div class="composer-top"><div class="avatar avatar-you" id="composerAvatar">Y</div><div><strong id="composerHeading">Start a conversation</strong><p id="composerSubheading">Your perspective belongs in the discussion.</p></div></div>
+            <div class="composer-fields">
+              <div class="field-row">
+                <label class="field-label" for="postType">Post type</label>
+                <select id="postType" class="dark-input"><option value="discussion">Discussion</option><option value="debate">Debate / versus</option></select>
+                <label class="field-label" for="postCategory">Topic</label>
+                <select id="postCategory" class="dark-input"><option value="General">General</option><option value="Theory">Fan theory</option><option value="Character">Character analysis</option><option value="Versus">Who would win?</option><option value="Recommendation">Recommendation</option></select>
+              </div>
+              <label class="sr-only" for="postTitle">Post title</label>
+              <input id="postTitle" class="dark-input title-input" type="text" maxlength="120" placeholder="Give your post a clear title…" required>
+              <label class="sr-only" for="postAnime">Related anime</label>
+              <input id="postAnime" class="dark-input" type="text" maxlength="80" placeholder="Related anime (optional, e.g. Frieren)">
+              <label class="sr-only" for="postBody">Your post</label>
+              <textarea id="postBody" class="dark-input composer-textarea" rows="4" maxlength="3000" placeholder="Make your point. Add context, explain your theory, or ask the community…" required></textarea>
+              <div id="localNameWrap" class="local-name-wrap"><label for="localDisplayName">Display name for this browser</label><input id="localDisplayName" class="dark-input" type="text" maxlength="24" placeholder="AnimeFan" value="AnimeFan"></div>
+              <div class="composer-bottom"><span class="composer-hint">Be respectful. Discuss ideas, not people.</span><button class="button button-primary" id="publishPostButton" type="submit">Publish post <span aria-hidden="true">↗</span></button></div>
+            </div>
+            <p id="postFormStatus" class="form-status" role="status"></p>
+          </form>
+
+          <div class="feed-toolbar"><div class="feed-tabs"><button class="feed-tab active" data-feed="latest">Latest</button><button class="feed-tab" data-feed="debates">Debates</button><button class="feed-tab" data-feed="discussions">Discussions</button></div><label class="feed-search"><span aria-hidden="true">⌕</span><input id="feedSearch" type="search" placeholder="Search conversations…"></label></div>
+          <div id="communityFeed" class="community-feed"><div class="loading-state">Loading community posts…</div></div>
+          <p id="feedStatus" class="inline-status" role="status"></p>
+        </div>
+        <aside class="community-sidebar">
+          <div class="sidebar-card intro-card"><p class="eyebrow">COMMUNITY GUIDELINES</p><h3>Keep it passionate.<br><span>Keep it respectful.</span></h3><ul><li>Critique the argument, not the person.</li><li>Mark major spoilers clearly.</li><li>Explain your reasoning in debates.</li><li>No harassment or personal information.</li></ul></div>
+          <div class="sidebar-card"><p class="eyebrow">POPULAR TOPICS</p><button class="topic-link" data-topic="Character">Character analysis <span>↗</span></button><button class="topic-link" data-topic="Theory">Fan theories <span>↗</span></button><button class="topic-link" data-topic="Versus">Versus debates <span>↗</span></button><button class="topic-link" data-topic="Recommendation">Recommendations <span>↗</span></button></div>
+          <div class="sidebar-card api-card"><div class="api-icon">◎</div><h3>Powered by AniList</h3><p>Anime and character information is fetched from the public AniList GraphQL API.</p><a href="https://anilist.co" target="_blank" rel="noopener noreferrer">Visit AniList ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-watchlist" class="view-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2>My anime list</h2><p class="section-subtitle">Save titles here and keep track of what you want to watch.</p></div></div>
+      <div class="toolbar-row watchlist-toolbar"><div class="chip-row" id="watchlistFilters"><button class="filter-chip selected" data-list-filter="All">All</button><button class="filter-chip" data-list-filter="Watching">Watching</button><button class="filter-chip" data-list-filter="Completed">Completed</button><button class="filter-chip" data-list-filter="Plan to Watch">Plan to watch</button><button class="filter-chip" data-list-filter="Dropped">Dropped</button></div></div>
+      <div id="watchlistGrid" class="anime-grid"><div class="empty-state">Your list is empty. Open an anime and save it to get started.</div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">Q</span><span>Quantum<span class="brand-accent">Animeverse</span></span></a><p>Made for anime fans who love a good conversation.</p><span class="footer-credit">Anime data: AniList · Community: Supabase (when configured)</span></footer>
+
+  <!-- Anime detail modal -->
+  <div id="animeModal" class="modal hidden" aria-hidden="true"><div class="modal-scrim" data-close="anime"></div><section class="modal-dialog wide-dialog" role="dialog" aria-modal="true" aria-labelledby="animeModalTitle"><button class="modal-close" data-close="anime" aria-label="Close">×</button><div id="animeDetailContent"><div class="loading-state">Loading anime details…</div></div></section></div>
+  <!-- Character modal -->
+  <div id="characterModal" class="modal hidden" aria-hidden="true"><div class="modal-scrim" data-close="character"></div><section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle"><button class="modal-close" data-close="character" aria-label="Close">×</button><div id="characterDetailContent"><div class="loading-state">Loading character…</div></div></section></div>
+  <!-- Account modal -->
+  <div id="accountModal" class="modal hidden" aria-hidden="true"><div class="modal-scrim" data-close="account"></div><section class="modal-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle"><button class="modal-close" data-close="account" aria-label="Close">×</button><div class="account-mark">Q</div><p class="eyebrow">YOUR COMMUNITY ACCOUNT</p><h2 id="accountModalTitle">Welcome back</h2><p class="account-copy">Sign in to post and debate with fans across devices.</p><form id="accountForm"><label for="accountName" id="accountNameLabel" class="hidden">Display name</label><input id="accountName" class="dark-input hidden" type="text" maxlength="24" placeholder="Display name"><label for="accountEmail">Email</label><input id="accountEmail" class="dark-input" type="email" autocomplete="email" required placeholder="you@example.com"><label for="accountPassword">Password</label><input id="accountPassword" class="dark-input" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><button class="button button-primary full-button" id="accountSubmit" type="submit">Sign in</button></form><p id="accountStatus" class="form-status" role="status"></p><p class="account-switch"><span id="accountSwitchText">New to QuantumAnimeverse?</span> <button id="accountModeToggle" type="button">Create account</button></p><p class="account-footnote">Never share your password. Your email is used only for account sign-in.</p></section></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
